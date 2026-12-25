@@ -31,3 +31,24 @@ export async function getProducts() {
   const response = await axios.get(url);
   return Object.values(response.data.products);
 }
+
+// 2026-12-26: 新增產品 API，將 product 資料傳給後端，失敗時丟出例外。
+export async function postProduct(product) {
+  const url = `${baseURL}/api/${apiPath}/admin/product`;
+  const response = await axios.post(url, { data: product });
+  return response.data;
+}
+
+// 2026-12-26: 更新產品 API，將 product 資料傳給後端，失敗時丟出例外。
+export async function putProduct(product) {
+  const url = `${baseURL}/api/${apiPath}/admin/product/${product.id}`;
+  const response = await axios.put(url, { data: product });
+  return response.data;
+}
+
+// 2026-12-26: 刪除產品 API，將 productId 傳給後端，失敗時丟出例外。
+export async function deleteProduct(productId) {
+  const url = `${baseURL}/api/${apiPath}/admin/product/${productId}`;
+  const response = await axios.delete(url);
+  return response.data;
+}
