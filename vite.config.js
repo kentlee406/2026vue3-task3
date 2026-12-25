@@ -3,6 +3,6 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/2026vue3-task2/",
+  base: "/2026vue3-task3/",
   plugins: [vue()],
 });
